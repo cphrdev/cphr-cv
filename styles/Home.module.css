@@ -1,30 +1,47 @@
-.main {
-  min-height: calc(100vh - 5rem);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.footer {
-  display: flex;
-  flex: 1;
-  padding: 2rem 0;
-  border-top: 1px solid #eaeaea;
-  justify-content: center;
-  align-items: center;
-}
-
-@media (prefers-color-scheme: dark) {
-  .card,
-  .footer {
-    border-color: #222;
-  }
-  .code {
-    background: #111;
-  }
-  .logo img {
-    filter: invert(1);
-  }
-}
+.siteShell { --ink:#191919; --muted:#626262; --surface:#f0eee9; --surface-2:#e2dfd8; --line:#aaa69f; --terminal:#4b4b4b; --terminal-bright:#111; --bitcoin:#f7931a; min-height:100vh; color:var(--ink); background-color:var(--surface); background-image:linear-gradient(rgba(30,30,30,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,30,30,.045) 1px,transparent 1px); background-size:24px 24px; }
+:global(.dark) .siteShell { --ink:#e8e8e8; --muted:#898989; --surface:#080808; --surface-2:#101010; --line:#303030; --terminal:#b8b8b8; --terminal-bright:#fff; color:var(--ink); background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(circle at 82% 4%,rgba(247,147,26,.12),transparent 23%); }
+.main { min-height:calc(100vh - 5rem); flex:1; display:flex; flex-direction:column; justify-content:flex-start; align-items:center; position:relative; }
+.main::after { content:""; pointer-events:none; position:fixed; inset:0; z-index:20; opacity:.12; background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,.12) 4px); }
+.terminalBar { min-height:42px; margin-top:18px; padding-bottom:.5rem; border:1px solid var(--line); border-bottom:0; background:var(--surface-2); color:var(--muted); font-size:.72rem; letter-spacing:.04em; }
+.windowControls { display:flex; gap:7px; }
+.windowControls span { width:9px; height:9px; border:1px solid var(--line); background:var(--surface); }
+.windowControls span:first-child { background:var(--bitcoin); border-color:var(--bitcoin); }
+.windowControls span:nth-child(2) { background:#e7c848; border-color:#e7c848; }
+.windowControls span:last-child { background:var(--terminal); border-color:var(--terminal); }
+.terminalPath { font-weight:600; }
+.networkStatus { color:var(--terminal); text-transform:uppercase; }
+.hero { min-height:112px; padding-top:1.25rem; padding-bottom:1.25rem; border:1px solid var(--line); background:var(--surface); box-shadow:8px 8px 0 rgba(20,20,20,.16); }
+:global(.dark) .hero { box-shadow:8px 8px 0 rgba(255,255,255,.06); }
+.avatarFrame::before { content:""; position:absolute; inset:-5px; border:1px solid var(--terminal); clip-path:polygon(0 0,28% 0,28% 4%,72% 4%,72% 0,100% 0,100% 28%,96% 28%,96% 72%,100% 72%,100% 100%,72% 100%,72% 96%,28% 96%,28% 100%,0 100%,0 72%,4% 72%,4% 28%,0 28%); }
+.avatarFrame img { border-radius:2px; filter:saturate(.75) contrast(1.08); }
+.identity { font-weight:700; letter-spacing:-.035em; }
+.role { color:var(--terminal); font-size:.9rem; }
+.blink { animation:blink 1s steps(1) infinite; }
+.themeControl { color:var(--bitcoin); padding:.55rem; border:1px solid var(--line); }
+.themeControl:hover { color:var(--terminal-bright); border-color:var(--terminal); }
+.section,.sectionBand { position:relative; }
+.section { padding-top:2rem; padding-bottom:2rem; }
+.sectionBand { padding-top:2rem; padding-bottom:2rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--surface-2); }
+.sectionTitle { width:fit-content; margin-bottom:1rem; color:var(--terminal); font-weight:700; text-transform:lowercase; letter-spacing:-.035em; }
+.sectionTitle::before { content:"$ ./"; color:var(--bitcoin); }
+.sectionTitle::after { content:" --verbose"; color:var(--muted); font-size:.65rem; font-weight:400; letter-spacing:0; }
+.subTitle { color:var(--bitcoin); font-size:.85rem; text-transform:uppercase; letter-spacing:.09em; }
+.subTitle::before { content:"// "; color:var(--muted); }
+.skillTag { border:1px solid var(--line); border-radius:2px; background:var(--surface-2); color:var(--ink); font-size:.78rem; }
+.skillTag::before { content:"#"; color:var(--terminal); margin-right:2px; }
+.skillTag:hover { border-color:var(--bitcoin); background:var(--bitcoin); color:#111; transform:translateY(-2px); box-shadow:3px 3px 0 rgba(255,255,255,.18); }
+.skillTag:hover::before { color:#111; }
+.card { border-left:1px solid var(--line); position:relative; }
+.card::before { content:">"; position:absolute; top:.5rem; left:-.42rem; color:var(--bitcoin); background:var(--surface); line-height:1; }
+.sectionBand .card::before { background:var(--surface-2); }
+.link { color:var(--ink); text-decoration:none; text-underline-offset:4px; }
+.link::after { content:" ↗"; color:var(--terminal); font-size:.8em; }
+.link:hover { color:var(--bitcoin); text-decoration:underline; text-decoration-style:dashed; }
+.accent { color:var(--bitcoin); }
+.footer { border-top:1px solid var(--line); color:var(--muted); background:var(--surface-2); }
+.footer::before { content:"[ connect ]"; margin-right:1.5rem; color:var(--terminal); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; }
+.footer a:hover { color:var(--bitcoin); }
+@keyframes blink { 50% { opacity:0; } }
+@media (max-width:1023px) { .terminalBar,.hero { width:calc(100% - 2rem); } .terminalBar { margin-top:1rem; } .sectionTitle::after { display:none; } }
+@media (max-width:520px) { .terminalPath { display:none; } .hero { box-shadow:5px 5px 0 rgba(255,255,255,.06); } .identity { font-size:.95rem; } .role { font-size:.72rem; } .footer::before { display:none; } }
+@media (prefers-reduced-motion:reduce) { .blink { animation:none; } .main::after { display:none; } }
