@@ -49,8 +49,11 @@ const SKILLS = [
   {
     title: "Comfortable",
     skills: [
-      "Claude code",
+      "Codex",
+      "Claude",
       "Github copilot",
+      "Cursor",
+      "OpenClaw",
       "React-native",
       "Expo",
       "Next js",
